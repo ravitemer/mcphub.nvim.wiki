@@ -157,16 +157,17 @@ vim.api.nvim_create_autocmd("BufReadPre", {
 ```lua
 require("lualine").setup({
     sections = {
-        lualine_c = {
+        lualine_y = {
             {
                 function()
                     local hub = require("mcphub").get_hub_instance()
-                    local state = hub:get_state()
-                    local active_servers = #(state.server_state.servers or {})
-                    return "MCP: " .. active_servers .. " active"
+                    if hub == nil then
+                        return "MCP: N/A"
+                    end
+                    local active_servers = #hub:get_servers()
+                    return "MCP: " .. active_servers
                 end,
                 icon = "🔌",
-                color = { fg = "#98c379" }
             }
         }
     }
