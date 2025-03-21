@@ -38,18 +38,6 @@ CodeCompanion is a Neovim chat plugin that provides conversational AI capabiliti
 }
 ```
 
-#### Usage Examples
-
-1. **Basic Tool Usage**
-   ```
-   /tool mcp fetch get-data --url="https://api.example.com"
-   ```
-
-2. **Resource Access**
-   ```
-   /tool mcp github list-repos
-   ```
-
 ### Avante Integration
 
 Avante is another powerful chat plugin. Here's how to integrate mcphub.nvim:
@@ -173,8 +161,8 @@ require("lualine").setup({
             {
                 function()
                     local hub = require("mcphub").get_hub_instance()
-                    local active_servers = 0
-                    -- Count would come from hub instance in real implementation
+                    local state = hub:get_state()
+                    local active_servers = #(state.server_state.servers or {})
                     return "MCP: " .. active_servers .. " active"
                 end,
                 icon = "🔌",
@@ -183,68 +171,6 @@ require("lualine").setup({
         }
     }
 })
-```
-
-### Using galaxyline
-
-```lua
-local gl = require("galaxyline")
-local condition = require("galaxyline.condition")
-local section = gl.section
-
-section.left[1] = {
-    MCPStatus = {
-        provider = function()
-            local hub = require("mcphub").get_hub_instance()
-            -- Status would come from hub instance
-            return "MCP: Active"
-        end,
-        icon = "🔌",
-        condition = condition.buffer_not_empty,
-        highlight = { colors.green, colors.bg }
-    }
-}
-```
-
-## Telescope Integration
-
-Create a custom Telescope picker for MCP servers:
-
-```lua
-local pickers = require("telescope.pickers")
-local finders = require("telescope.finders")
-local conf = require("telescope.config").values
-
-local mcp_servers = function(opts)
-    opts = opts or {}
-    local hub = require("mcphub").get_hub_instance()
-    
-    pickers.new(opts, {
-        prompt_title = "MCP Servers",
-        finder = finders.new_table({
-            results = {
-                -- Server list would come from hub instance
-                { name = "fetch", status = "active" },
-                { name = "github", status = "stopped" }
-            },
-            entry_maker = function(entry)
-                return {
-                    value = entry,
-                    display = entry.name .. " (" .. entry.status .. ")",
-                    ordinal = entry.name
-                }
-            end
-        }),
-        sorter = conf.generic_sorter(opts),
-        attach_mappings = function(prompt_bufnr, map)
-            -- Add custom actions
-            return true
-        end
-    }):find()
-end
-
--- Register command
-vim.api.nvim_create_user_command("TelescopeMCP", mcp_servers, {})
 ```
 
 ## Next Steps
