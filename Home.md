@@ -1,4 +1,4 @@
-# Welcome to the mcphub.nvim wiki! 🚀
+# Welcome to the mcphub.nvim wiki! 🚀 (beta)
 
 This wiki provides comprehensive documentation for mcphub.nvim, a powerful Neovim plugin that integrates MCP (Model Context Protocol) servers into your workflow.
 
