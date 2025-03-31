@@ -1,30 +1,29 @@
-### Navigation
+### MCPHub.nvim
 
 * [Home](Home)
-* [Quick Start](Quick-Start)
+* [Installation](Installation)
+* [Configuration File](Configuration-File)
 
-### Core Features
+### Extensions
 
-* [MCP Architecture](MCP-Architecture)
-* [Built-in Servers](Built-in-Servers)
-  * [Neovim Server](Neovim-Server)
-  * [MCPHub Server](MCPHub-Server)
+* [Avante](Avante)
+* [CodeCompanion](CodeCompanion)
+* [Lualine](Lualine)
 
-### Native Servers
+### Native MCP Servers
 
-* [Creating Native Servers](Creating-Native-Servers)
-  * [Server Implementation](Server-Implementation)
-  * [Tools Development](Tools-Development)
-  * [Resources & Templates](Resources-and-Templates)
-
-### Chat Plugins
-
-* [Avante Integration](Avante-Integration)
-* [CodeCompanion Integration](CodeCompanion-Integration)
+* [Overview](Native-Servers)
+* [Creating a Server](Creating-Server)
+  * [Static Definition](Static-Definition)
+  * [Dynamic Registration](Dynamic-Registration)
+* [Types](Server-Types)
+  * [Server Types](Server-Types#server-types)
+  * [Request Types](Server-Types#request-types)
+  * [Response Types](Server-Types#response-types)
+* [Example Servers](Example-Servers)
 
 ### Development
 
-* [Server Lifecycle](Server-Lifecycle)
-* [Type Reference](Type-Reference)
-* [API Guide](API-Guide)
+* [How it Works](How-it-Works)
+* [API Reference](API-Reference)
 * [Troubleshooting](Troubleshooting)

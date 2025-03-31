@@ -1,0 +1,71 @@
+# CodeCompanion Integration
+
+MCPHub integrates with [CodeCompanion.nvim](https://github.com/olimorris/codecompanion.nvim) to provide MCP capabilities and resource variables in your chat interface.
+
+## Setup
+
+1. **MCPHub Configuration**:
+```lua
+require("mcphub").setup({
+    extensions = {
+        codecompanion = {
+            -- Show the mcp tool result in the chat buffer
+            show_result_in_chat = true,
+            -- Make chat #variables from MCP server resources
+            make_vars = true,
+        }
+    }
+})
+```
+
+2. **CodeCompanion Configuration**:
+```lua
+require("codecompanion").setup({
+    strategies = {
+        chat = {
+            tools = {
+                ["mcp"] = {
+                    -- Prevent mcphub from loading before needed
+                    callback = function() 
+                        return require("mcphub.extensions.codecompanion") 
+                    end,
+                    description = "Call tools and resources from the MCP Servers",
+                    opts = {
+                        requires_approval = true,
+                    }
+                }
+            }
+        }
+    }
+})
+```
+
+## Features
+
+### Resource Variables
+When `make_vars = true`:
+- MCP resources appear as #variables in chat
+- Variables update in real-time through chat.variables table
+- Example: LSP diagnostics automatically update via cmp provider
+
+### Tool Execution
+- Use `vim.g.codecompanion_auto_tool_mode = true` or `gta` in chat for auto-approval
+- Tools from all enabled MCP servers are available
+- Resources can be accessed via their URIs
+
+## Usage
+
+1. To access server resources:
+   - Use #variables directly in your chat
+   - Variables are updated in real-time
+   - Example: `#current_file_diagnostics` for LSP info
+
+2. To use MCP server tools:
+   - Provide @mcp tool in your first chat message
+   - Only servers enabled at the time of @mcp usage will be available in that chat's system prompt
+
+> **Note**: Unlike Avante, CodeCompanion doesn't reevaluate tools already added to a chat. However, #variables are always kept up-to-date through the chat.variables table and cmp provider integration.
+
+## How It Works
+
+For implementation details of the CodeCompanion integration, see [mcphub/extensions/codecompanion.lua](https://github.com/ravitemer/mcphub.nvim/blob/main/lua/mcphub/extensions/codecompanion.lua)
