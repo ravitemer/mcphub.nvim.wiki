@@ -50,6 +50,7 @@ When `make_vars = true`:
 ![image](https://github.com/user-attachments/assets/fb04393c-a9da-4704-884b-2810ff69f59a)
 
 * E.g LSP current file diagnostics
+
 ![image](https://github.com/user-attachments/assets/8aeaa5f6-f48a-46fd-b761-4f4e34aeb262)
 
 ### Tool Execution
