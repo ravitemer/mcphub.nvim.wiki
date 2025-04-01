@@ -64,7 +64,7 @@ When `make_vars = true`:
    - Provide @mcp tool in your first chat message
    - Only servers enabled at the time of @mcp usage will be available in that chat's system prompt
 
-> **Note**: Unlike Avante, CodeCompanion doesn't reevaluate tools already added to a chat. However, #variables are always kept up-to-date through the chat.variables table and cmp provider integration.
+> **Note**: CodeCompanion doesn't reevaluate tools already added to a chat. So, any servers disabled or enabled doesn't reflect in the system prompt unless you create a new chat. However, `#variables` are always kept up-to-date by updating config.strategies.chat.variables which is used by `cmp`.
 
 ## How It Works
 

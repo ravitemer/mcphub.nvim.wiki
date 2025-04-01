@@ -8,11 +8,7 @@ Core types used in MCPHub's native server implementation.
 ---@class NativeServer
 ---@field name string Server name
 ---@field displayName string Display name
----@field status string Server status (connected|disconnected|disabled)
----@field error? string|nil Error message if any
 ---@field capabilities MCPCapabilities Server capabilities
----@field uptime number Server uptime
----@field lastStarted number Last started timestamp
 
 ---@class MCPCapabilities
 ---@field tools? MCPTool[] List of tools
@@ -101,7 +97,7 @@ Core types used in MCPHub's native server implementation.
 2. **Resource URIs**
    - Static URIs: `resource://path`
    - Template URIs: `resource://{param}/path`
-   - Parameters must be URL encoded
+   - Make sure any params are enclosed in `{}` in order to parse them correctly
 
 3. **Response Types**
    - Tools: Content array with text/image/resource
