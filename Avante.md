@@ -71,6 +71,12 @@ The `auto_approve_mcp_tool_calls` option in MCPHub's config determines how tool 
 2. Tools from enabled MCP servers are available automatically
 3. Resources can be accessed through their URIs
 
+
+## MCP Hub + Avante + Figma
+
+https://github.com/user-attachments/assets/e33fb5c3-7dbd-40b2-bec5-471a465c7f4d
+
+
 ## How It Works
 
 The Avante integration works through a registered MCP tool that handles both tool calls and resource access. For implementation details, see [mcphub/extensions/avante.lua](https://github.com/ravitemer/mcphub.nvim/blob/main/lua/mcphub/extensions/avante.lua).
