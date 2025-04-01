@@ -71,6 +71,11 @@ When `make_vars = true`:
 
 > **Note**: CodeCompanion doesn't reevaluate tools already added to a chat. So, any servers disabled or enabled doesn't reflect in the system prompt unless you create a new chat. However, `#variables` are always kept up-to-date by updating config.strategies.chat.variables which is used by `cmp`.
 
+## MCP Hub + Codecompanion + Todoist
+
+https://github.com/user-attachments/assets/cefce4bb-d07f-4423-8873-cf7d56656cd3
+
+
 ## How It Works
 
 For implementation details of the CodeCompanion integration, see [mcphub/extensions/codecompanion.lua](https://github.com/ravitemer/mcphub.nvim/blob/main/lua/mcphub/extensions/codecompanion.lua)
