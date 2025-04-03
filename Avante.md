@@ -9,11 +9,8 @@ Add MCP capabilities to Avante by configuring both plugins:
 1. **MCPHub Configuration**:
 ```lua
 require("mcphub").setup({
-    extensions = {
-        avante = {
-            auto_approve_mcp_tool_calls = false, -- Auto approves mcp tool calls
-        }
-    }
+    -- This sets vim.g.mcphub_auto_approve to false by default (can also be toggled from the HUB UI with `ga`)
+    auto_approve = false, 
 })
 ```
 
@@ -60,10 +57,19 @@ Feel free to use whichever tools suit your workflow best.
 
 ## Auto-Approval
 
-The `auto_approve_mcp_tool_calls` option in MCPHub's config determines how tool requests are handled:
 
-- `false` (default): Shows approval prompt for each tool call
-- `true`: Automatically approves all MCP tool requests
+By default, whenever avante calls a `mcp` tool, it shows a confirm dialog with toolname, servername and arguments. To auto approve you can set `vim.g.mcphub_auto_approve` to true. You can set `config.auto_approve` to true to change the variable to true on setup. 
+
+You can also toggle auto approval behavior from the HUB UI using `ga`.
+
+```lua
+require("mcphub").setup({
+    -- This sets vim.g.mcphub_auto_approve to false by default (can also be toggled from the HUB UI with `ga`)
+    auto_approve = false, 
+})
+```
+
+
 
 ## Usage
 
