@@ -38,9 +38,10 @@ Using [lazy.nvim](https://github.com/folke/lazy.nvim) with global mcp-hub:
             
             native_servers = {}, -- add your native servers here
             -- Extension configurations
+            auto_approve = false,
             extensions = {
                 avante = {
-                    auto_approve_mcp_tool_calls = false, -- Auto approve tool calls
+                    
                 },
                 codecompanion = {
                     show_result_in_chat = true,  -- Show tool results in chat
@@ -128,10 +129,6 @@ require("mcphub").setup({
   - See [Configuration File](Configuration-File) for format
 
 ### Extension Options
-
-- **extensions.avante**
-  - `auto_approve_mcp_tool_calls`: Auto-approve tool requests
-  - See [Avante Setup](Avante) for details
 
 - **extensions.codecompanion**
   - `show_result_in_chat`: Show tool outputs in chat
