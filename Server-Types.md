@@ -14,6 +14,7 @@ Core types used in MCPHub's native server implementation.
 ---@field tools? MCPTool[] List of tools
 ---@field resources? MCPResource[] List of resources
 ---@field resourceTemplates? MCPResourceTemplate[] List of resource templates
+---@field prompts? MCPPrompt[] List of prompts
 ```
 
 ## Tool Types
@@ -38,6 +39,35 @@ Core types used in MCPHub's native server implementation.
 ---@field resource fun(self: ToolResponse, resource: MCPResourceContent): ToolResponse Add resource content
 ---@field error fun(self: ToolResponse, message: string, details?: table): table Send error response
 ---@field send fun(self: ToolResponse, result?: table): table Send response
+```
+
+## Prompt Types
+
+```lua
+---@class MCPPrompt
+---@field name string Prompt identifier
+---@field description string|fun():string Prompt description or function returning description
+---@field arguments? { name: string, description?: string,required?:boolean , default?: string}[] Optional argument definitions
+---@field handler fun(req: PromptRequest, res: PromptResponse): nil | table Prompt handler function
+
+---@class PromptRequest
+---@field params table Prompt arguments from user
+---@field prompt MCPPrompt Complete prompt definition including dynamic fields
+---@field server NativeServer Server instance
+---@field caller table Additional context from caller
+---@field editor_info EditorInfo Current editor state
+
+---@class PromptResponse
+---@field text fun(self: PromptResponse, text: string): PromptResponse Add text message
+---@field image fun(self: PromptResponse, data: string, mime: string): PromptResponse Add image message
+---@field audio fun(self: PromptResponse, data: string, mime: string): PromptResponse Add audio message
+---@field blob fun(self: PromptResponse, data: string, mime: string): PromptResponse Add blob message
+---@field resource fun(self: PromptResponse, resource: MCPResourceContent): PromptResponse Add resource message
+---@field user fun(self: PromptResponse): PromptResponse Set role to user
+---@field llm fun(self: PromptResponse): PromptResponse Set role to assistant/LLM
+---@field system fun(self: PromptResponse): PromptResponse Set role to system
+---@field error fun(self: PromptResponse, message: string, details?: table): table Send error response
+---@field send fun(self: PromptResponse, result?: table): table Send response
 ```
 
 ## Resource Types
@@ -80,11 +110,16 @@ Core types used in MCPHub's native server implementation.
 ---@alias MCPResourceContent { uri: string, text?: string, blob?: string, mimeType: string }
 
 ---@alias MCPContent { 
----  type: "text"|"image"|"resource", 
+---  type: "text"|"image"|"audio"|"resource", 
 ---  text?: string, 
 ---  data?: string, 
 ---  resource?: MCPResourceContent, 
 ---  mimeType?: string 
+---}
+
+---@alias MCPMessage {
+---  role: "user"|"assistant"|"system",
+---  content: MCPContent
 ---}
 ```
 
@@ -102,8 +137,14 @@ Core types used in MCPHub's native server implementation.
 3. **Response Types**
    - Tools: Content array with text/image/resource
    - Resources: URI-based content with MIME type
+   - Prompts: Message array with roles and content
    - All responses must call `:send()`
 
 4. **Error Handling**
    - Use `res:error()` for failure cases
    - Includes optional details for debugging
+
+5. **Prompt Roles**
+   - user: Input messages
+   - assistant/llm: AI responses
+   - system: System messages/errors

@@ -13,6 +13,8 @@ require("mcphub").setup({
             show_result_in_chat = true,
             -- Make chat #variables from MCP server resources
             make_vars = true,
+            -- Create slash commands for prompts
+            make_slash_commands = true,
         }
     }
 })
@@ -50,11 +52,17 @@ When `make_vars = true`:
 
 ![image](https://github.com/user-attachments/assets/8aeaa5f6-f48a-46fd-b761-4f4e34aeb262)
 
+### Slash Commands
+When `make_slash_commands = true`:
+- Server prompts become available as `/mcp:prompt_name` commands in chat
+- Prompts with arguments  are handled using vim.ui.input 
+- Example: Type `/mcp` in the chat and select any `/mcp:prompt_name` to add the prompt messages.
+- If the last message is of `user` role, it will be added to the chat buffer. 
+- You can create your own prompt with `mcphub.add_prompt` or by adding a native server to `config.native_server`.
 
 ## Auto-Approval
 
-
-By default, whenever codecompanion calls a `mcp` tool, it shows a confirm dialog with toolname, servername and arguments. To auto approve you can set `vim.g.mcphub_auto_approve` to true. You can set `config.auto_approve` to true to change the variable to true on setup. 
+By default, whenever codecompanion calls a `mcp` tool, it shows a confirm dialog with name, server and arguments. To auto approve you can set `vim.g.mcphub_auto_approve` to true. You can set `config.auto_approve` to true to change the variable to true on setup. 
 
 You can also toggle auto approval behavior from the HUB UI using `ga`.
 
@@ -71,13 +79,18 @@ require("mcphub").setup({
 1. To access server resources:
    - Use #variables directly in your chat
    - Variables are updated in real-time
-   - Example: `#current_file_diagnostics` for LSP info
+   - Example: `neovim://buffer/current` for LSP info
 
 2. To use MCP server tools:
    - Provide @mcp tool in your first chat message
    - Only servers enabled at the time of @mcp usage will be available in that chat's system prompt
 
-> **Note**: CodeCompanion doesn't reevaluate tools already added to a chat. So, any servers disabled or enabled doesn't reflect in the system prompt unless you create a new chat. However, `#variables` are always kept up-to-date by updating config.strategies.chat.variables which is used by `cmp`.
+3. To use prompts:
+   - Type `/` to see available prompts
+   - Arguments will be prompted if required
+   - Example: `/mcp:prompt_name` for code analysis
+
+> **Note**: CodeCompanion doesn't reevaluate tools already added to a chat. So, any servers disabled or enabled doesn't reflect in the system prompt unless you create a new chat. However, `#variables` and `/slash_commands` are always kept up-to-date by updating config.strategies.chat.variables which is used by `cmp`, and slash commands are always synced with available prompts.
 
 ## MCP Hub + Codecompanion + Todoist
 

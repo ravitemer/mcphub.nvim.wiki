@@ -46,6 +46,7 @@ Using [lazy.nvim](https://github.com/folke/lazy.nvim) with global mcp-hub:
                 codecompanion = {
                     show_result_in_chat = true,  -- Show tool results in chat
                     make_vars = true,            -- Create chat variables from resources
+                    make_slash_commands = true, -- make /slash_commands from MCP server prompts
                 },
             },
             
