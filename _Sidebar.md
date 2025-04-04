@@ -15,8 +15,6 @@
 
 * [Overview](Native-Servers)
 * [Creating a Server](Creating-Server)
-  * [Static Definition](Static-Definition)
-  * [Dynamic Registration](Dynamic-Registration)
 * [Types](Server-Types)
 * [Example Servers](Example-Servers)
   * [Simple Weather Server](Weather-Server)

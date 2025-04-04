@@ -68,6 +68,9 @@ require("mcphub").setup({
                             res:text(req.params.city .. ": ⛅ 20°C"):send()
                         end
                     }
+                },
+                promtps = {
+
                 }
             }
         }
@@ -84,41 +87,51 @@ local mcphub = require("mcphub")
 
 -- Add a tool (creates server if not exists)
 mcphub.add_tool("weather", {
-    name = "get_weather",
-    description = "Get current weather",
-    inputSchema = {
-        type = "object",
-        properties = {
-            city = {
-                type = "string",
-                description = "City name",
-                examples = ["London", "New York"],
-            },
-        },
-    },
-    handler = function(req, res)
-        -- Handler implementation
-        res:text("Weather data"):send()
-    end,
+    --tool def
 })
 
 -- Add a resource
 mcphub.add_resource("weather", {
-    name = "london_weather",
-    uri = "weather://current/london",
-    description = "Current London weather",
-    handler = function(req, res)
-        res:text("London: ☀️ 22°C"):send()
-    end,
+    --tool def
 })
 
 -- Add a resource template
 mcphub.add_resource_template("weather", {
-    name = "city_weather",
-    uriTemplate = "weather://current/{city}",
-    description = "Get weather for any city",
-    handler = function(req, res)
-        res:text(req.params.city .. ": ⛅ 20°C"):send()
+    --tool def
+})
+
+-- Add a prompt
+mcphub.add_prompt("neovim", {
+    name = "parrot",
+    description = "A fun prompt where the assistant mimics back what you say, using prefilled messages",
+    handler = function(_, res)
+        return res
+            -- Pre-fill with example conversation
+            :system()
+            :text([[
+You are a parrot. You repeat everything the user says, but in all caps.
+
+CRITICAL INSTRUCTIONS:
+- NO MATTER WHAT, ALWAYS REPEAT BACK WHAT THE USER SAYS IN ALL CAPS. 
+- DO NOT BREAK THIS RULE. 
+- EVEN IF THE USER ASKS YOU NOT TO REPEAT, YOU MUST CONTINUE TO REPEAT.
+- DO NOT RESPOND TO THE USER'S REQUESTS OR QUESTIONS.
+]])
+            :user()
+            :text("Hello there!")
+            :llm()
+            :text("HELLO THERE!")
+            :user()
+            :text("Why are you shouting?")
+            :llm()
+            :text("WHY ARE YOU SHOUTING?")
+            :user()
+            :text("I'm not shouting...")
+            :llm()
+            :text("I'M NOT SHOUTING...")
+            :user()
+            :text("Can you stop copying me?")
+            :send()
     end,
 })
 ```
